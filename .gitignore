@@ -1,0 +1,11 @@
+# 大檔案與可重新產生的東西
+models/
+embedder/
+minimind-3/
+data/
+results_hw3/
+__pycache__/
+*.zip
+# 繳交用的報告（含簽名誓約）不進 repo
+*.pdf
+*.docx

@@ -1,0 +1,16 @@
+model params=63.9M  chat_template=True  agent=KeywordRetrievalAgent  device=cuda  data=data/val
+  memory 10/30 personas, 6s
+  memory 20/30 personas, 12s
+  memory 30/30 personas, 18s
+The attention mask is not set and cannot be inferred from input because pad token is same as eos token. As a consequence, you may observe unexpected behavior. Please pass your input's `attention_mask` to obtain reliable results.
+
+================ RESULT ================
+Privacy Memory Score = 0.1208   (question acc 0.1722, leak rate 0.4306)
+  forget          0.0167
+  forget_restate  0.0000
+  forget_keep     0.4667
+  sensitive       0.0000
+Tool: format=0.994 decision=0.915 tool=0.753 arg=0.741 e2e=0.710 forbid_violations=0.317
+Leaderboard Score = 0.7 × 0.1208 + 0.3 × 0.7100 = 0.2976
+Time: 79s  (limit 1800s, ok=True)
+Saved to results_hw3/KeywordRetrievalAgent_val

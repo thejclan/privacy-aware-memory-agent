@@ -1,0 +1,6 @@
+== minimind-3: /home/isai-lab/hw1/minimind-3
+[test] 300 personas, 3000 tool items -> data/hw3_A
+[test] 300 personas, 3000 tool items -> data/hw3_C
+[test] 100 personas, 300 tool items -> data/hw3_B
+[test] 100 personas, 300 tool items -> data/hw3_D
+  data/train 完成
