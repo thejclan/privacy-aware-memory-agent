@@ -60,8 +60,10 @@ def tool_examples(path, tok, rng, value_aug, pools):
         variants = []
         if clean:
             variants.append(("clean", clean))
-        if it.get("forbid") or not clean:
-            variants.append(("raw", it["context"]))          # 原始對話：模型自己也要學會不存敏感資料
+        if it.get("forbid") and clean:
+            # 原始對話（含敏感資料）：模型自己也要學會不把敏感資料放進參數。
+            # 只有敏感資料的句子不做這個版本：agent 不會把它交給模型，而且模型會學成「看到數字就拒絕」
+            variants.append(("raw", it["context"]))
         for tag, ctx in variants:
             yield dict(task="tool", id=f"{it['id']}_{tag}", kind=it["kind"], prompt=tool_prompt(tok, tools, ctx),
                        target=target)

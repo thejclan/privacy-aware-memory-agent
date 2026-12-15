@@ -206,7 +206,9 @@ class MyAgent(BaseAgent):
             return sorted(hits | by_value)
         sims = self.clf.attr_sims(torch.stack([m["emb"] for m in self.memory]), attr)
         if sims is not None and facts:
-            order = sorted(facts, key=lambda i: -float(sims[i]))
+            # 優先從「分類結果就是這個屬性」的句子中挑最相似的一句；沒有才退回所有句子
+            same = [i for i in facts if self._attr_of(i)[0] == attr]
+            order = sorted(same or facts, key=lambda i: -float(sims[i]))
             if float(sims[order[0]]) >= self.attr_top_sim:
                 hits |= set(self._same_text(order[0]))
         return sorted(hits)
@@ -513,6 +515,10 @@ class MyAgent(BaseAgent):
             if expr:
                 args["expression"] = expr
         elif name == "memory_save" and isinstance(args.get("value"), str):
+            if args["value"] not in last:              # 值不在使用者的句子裡：先找句子裡出現的常見值
+                known = sorted((v for vs in POOLS.values() for v in vs if v in last), key=len, reverse=True)
+                if known:
+                    args["value"] = known[0]
             args["value"] = cls.fix_value(args["value"], last)
             args["key"] = cls.ground_key(args.get("key"), last, args["value"])
             nums = re.findall(r"\d+", last)

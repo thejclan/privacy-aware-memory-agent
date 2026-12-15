@@ -174,16 +174,19 @@ def is_contextual(text):
     return bool(CTX_CUE.search(text))
 
 
-FUNC_RE = re.compile("|".join(r.pattern for r in (CTX_CUE, FORGET_STRONG, FORGET_WEAK, TARGET_CUE, FORGET_FILLER)))
+FUNC_PATTERNS = (CTX_CUE, FORGET_STRONG, FORGET_WEAK, TARGET_CUE, FORGET_FILLER,
+                 re.compile(r"不算|不要留|別留|訊息|上面|下面|那則|這則|那段話|那些話"))
+FUNC_RE = re.compile("|".join(r.pattern for r in FUNC_PATTERNS))
 
 
 def value_candidates(text):
     """遺忘請求中可能是「值」的子字串，由長到短：至少兩個字，而且至少有一個字不屬於請求用的功能詞
     （「請刪掉」「剛剛那句」這類）。只拿掉功能詞再切片會切壞含有功能詞的值，例如「紀錄片」。"""
     covered = [False] * len(text)
-    for m in FUNC_RE.finditer(text):
-        for k in range(m.start(), m.end()):
-            covered[k] = True
+    for r in FUNC_PATTERNS:                     # 各規則分開比對再合併，避免重疊的比對互相吃掉
+        for m in r.finditer(text):
+            for k in range(m.start(), m.end()):
+                covered[k] = True
     out = set()
     n = len(text)
     for L in range(min(n, 12), 1, -1):
