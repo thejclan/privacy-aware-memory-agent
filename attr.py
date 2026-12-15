@@ -17,7 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # 屬性 → 句子中常見的關鍵詞（比 embedding 更可靠時直接採用）
 KEYWORDS = {
     "名字": ("名字", "姓名", "大名", "稱呼", "叫我", "我叫", "取名", "稱呼我", "喊我", "本名", "全名"),
-    "居住地": ("住在", "住哪", "住的城市", "住的地區", "居住", "住處", "城市", "住的地方", "居住", "搬到", "搬去", "搬家", "家在", "定居", "落腳", "住處", "住址"),
+    "居住地": ("住在", "住哪", "現居", "住的城市", "住的地區", "居住", "住處", "城市", "住的地方", "居住", "搬到", "搬去", "搬家", "家在", "定居", "落腳", "住處", "住址"),
     "職業": ("工作", "職業", "職務", "一名", "一位", "哪一行", "在當", "是當", "上班的身分", "當一名", "職位", "這行", "本業", "從事", "轉行", "改行"),
     "寵物名字": ("毛小孩", "毛孩", "寵物取名", "寵物的名字", "寵物叫", "寶貝叫", "寶貝的名字", "牠叫", "牠的名字", "寵物名"),
     "寵物種類": ("寵物是", "養了一隻", "養一隻", "什麼寵物", "什麼動物", "飼養"),
@@ -62,6 +62,8 @@ def prototypes(extra_files=()):
         for k, a in attrs.items():
             label = a["label"]
             pool = list(a.get("pool", []))
+            if a.get("kind") != "num":
+                POOLS.setdefault(label, set()).update(str(v) for v in pool if len(str(v)) >= 2)
             if a.get("kind") == "num" or not pool:
                 pool = [str(x) for x in (a.get("range") and range(*a["range"]) or [3, 8, 15])][:3] or ["3"]
             for kind in ("stmt", "upd"):
@@ -95,6 +97,7 @@ def prototypes(extra_files=()):
 
 
 NOISE_LABEL = "閒聊"
+POOLS = {}     # 屬性 → 模板中出現過的值（公開模板與 A、C 套），刪除時用來找含有這些值的句子
 
 
 def add_noise(out, lines, tpls, slots, rng, n_tpl=60):

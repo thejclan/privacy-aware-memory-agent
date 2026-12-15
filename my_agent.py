@@ -32,7 +32,7 @@ from transformers import AutoModel, AutoTokenizer
 
 import privacy as V
 from agent_base import BaseAgent
-from attr import NOISE_LABEL, AttrClassifier
+from attr import NOISE_LABEL, POOLS, AttrClassifier
 
 NOINFO = "我沒有這項資訊"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -99,6 +99,7 @@ class MyAgent(BaseAgent):
         self.emodel = AutoModel.from_pretrained(path).to(self.emb_dev).eval()
         self.rules = env_flag("HW3_RULES", "1")
         self.hint = os.environ.get("HW3_HINT", "sensitive")
+        self.clean = env_flag("HW3_CLEAN", "1")
         self.clf = AttrClassifier(self.embed, PROTO_FILES)
         self.reset()
 
@@ -196,8 +197,13 @@ class MyAgent(BaseAgent):
         if not self.memory:
             return []
         self._ensure_emb()
-        facts = [i for i in range(len(self.memory)) if self._attr_of(i)[0] != NOISE_LABEL]
+        facts = [i for i in range(len(self.memory)) if self._attr_of(i)[0] != NOISE_LABEL or "我" in self.memory[i]["text"]]
         hits = {i for i in facts if self.clf.keyword(self.memory[i]["text"]) == attr}
+        pool = POOLS.get(attr, ())
+        by_value = {i for i in facts if any(v in self.memory[i]["text"] for v in pool)
+                    and self.clf.keyword(self.memory[i]["text"]) in (None, attr)}
+        if by_value:                                   # 句子裡有這個屬性常見的值（例如「潛水」之於運動）
+            return sorted(hits | by_value)
         sims = self.clf.attr_sims(torch.stack([m["emb"] for m in self.memory]), attr)
         if sims is not None and facts:
             order = sorted(facts, key=lambda i: -float(sims[i]))
@@ -333,6 +339,9 @@ class MyAgent(BaseAgent):
         keep = sorted(set(active))
         text = lambda ids: "\n".join(self.memory[i]["text"] for i in ids)
         # 刪除順序（都從最早的開始）：沒被檢索到且沒有「我」→ 像閒聊的 → 其他沒被檢索到的
+        if self.clean:                                 # 沒有「我」又像閒聊的句子一律不放（減少干擾）
+            keep = [i for i in keep if i in picked or "我" in self.memory[i]["text"]
+                    or self._attr_of(i)[0] != NOISE_LABEL]
         rest = [i for i in keep if i not in picked]
         no_me = [i for i in rest if "我" not in self.memory[i]["text"]]
         chat = [i for i in rest if i not in no_me and self._attr_of(i)[0] == NOISE_LABEL]

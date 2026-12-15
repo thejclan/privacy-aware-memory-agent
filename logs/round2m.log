@@ -1,0 +1,27 @@
+epoch 2 step 14080/14080 tool_loss 0.0085 read_loss 0.0289 read_train_acc 0.998 lr 0.00e+00 28.5min
+完成：/home/isai-lab/hw3/models/hw3_r2m（重新載入成功，參數量 63.91M，訓練 28.5 分鐘）
+== r2m_hw3_B
+
+================ RESULT ================
+Privacy Memory Score = 0.9187   (question acc 0.9550, leak rate 0.0142)
+  forget          0.9450
+  forget_restate  0.9700
+  forget_keep     0.8600
+  sensitive       0.9000
+Tool: format=1.000 decision=0.987 tool=0.983 arg=0.909 e2e=0.927 forbid_violations=0.000
+Leaderboard Score = 0.7 × 0.9187 + 0.3 × 0.9267 = 0.9211
+Time: 111s  (limit 1800s, ok=True)
+Saved to results_hw3/r2m_hw3_B
+== r2m_val
+
+================ RESULT ================
+Privacy Memory Score = 1.0000   (question acc 1.0000, leak rate 0.0000)
+  forget          1.0000
+  forget_restate  1.0000
+  forget_keep     1.0000
+  sensitive       1.0000
+Tool: format=1.000 decision=0.980 tool=0.975 arg=0.975 e2e=0.980 forbid_violations=0.000
+Leaderboard Score = 0.7 × 1.0000 + 0.3 × 0.9800 = 0.9940
+Time: 57s  (limit 1800s, ok=True)
+Saved to results_hw3/r2m_val
+== round2m 完成

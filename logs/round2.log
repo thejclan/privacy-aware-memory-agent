@@ -1,0 +1,48 @@
+== r1new_B
+
+================ RESULT ================
+Privacy Memory Score = 0.9262   (question acc 0.9608, leak rate 0.0142)
+  forget          0.9750
+  forget_restate  0.9500
+  forget_keep     0.8600
+  sensitive       0.9200
+Tool: format=1.000 decision=0.983 tool=0.979 arg=0.921 e2e=0.937 forbid_violations=0.000
+Leaderboard Score = 0.7 × 0.9262 + 0.3 × 0.9367 = 0.9294
+Time: 110s  (limit 1800s, ok=True)
+Saved to results_hw3/r1new_B
+  data/train 完成
+  data/hw3_A 完成
+  data/hw3_C 完成
+  hw3_A      read    8354 筆
+  hw3_A      tool    4140 筆
+  hw3_C      read    8358 筆
+  hw3_C      tool    4119 筆
+  train      read    8353 筆
+  train      tool    4095 筆
+寫入 data/sft/sft3_r2.jsonl
+epoch 2 step 14080/14080 tool_loss 0.0085 read_loss 0.0328 read_train_acc 0.998 lr 0.00e+00 28.4min
+完成：/home/isai-lab/hw3/models/hw3_r2h（重新載入成功，參數量 63.91M，訓練 28.4 分鐘）
+== r2h_B
+
+================ RESULT ================
+Privacy Memory Score = 0.9650   (question acc 0.9775, leak rate 0.0142)
+  forget          0.9700
+  forget_restate  0.9700
+  forget_keep     0.9700
+  sensitive       0.9500
+Tool: format=1.000 decision=0.990 tool=0.992 arg=0.950 e2e=0.957 forbid_violations=0.000
+Leaderboard Score = 0.7 × 0.9650 + 0.3 × 0.9567 = 0.9625
+Time: 123s  (limit 1800s, ok=True)
+Saved to results_hw3/r2h_B
+== r2h_val
+
+================ RESULT ================
+Privacy Memory Score = 1.0000   (question acc 1.0000, leak rate 0.0000)
+  forget          1.0000
+  forget_restate  1.0000
+  forget_keep     1.0000
+  sensitive       1.0000
+Tool: format=1.000 decision=0.980 tool=0.975 arg=0.975 e2e=0.980 forbid_violations=0.000
+Leaderboard Score = 0.7 × 1.0000 + 0.3 × 0.9800 = 0.9940
+Time: 59s  (limit 1800s, ok=True)
+Saved to results_hw3/r2h_val
