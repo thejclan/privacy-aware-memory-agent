@@ -1,0 +1,124 @@
+訓練資料：tool 12337 筆、read 17928 筆 ｜回覆結尾： '<|im_end|>\n'
+---- 工具呼叫範例（模型看到的結尾 + 要學的輸出）----
+_call> XML tags:
+<tool_call>
+{"name": <function-name>, "arguments": <args-json-object>}
+</tool_call><|im_end|>
+<|im_start|>user
+我買了5杯飲料，每杯77元，總共多少錢？<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+【<tool_call>
+{"name": "calculator", "arguments": {"expression": "5*77"}}
+</tool_call><|im_end|>
+】
+epoch 1 step 100/10508 tool_loss 0.5357 read_loss 1.1911 read_train_acc 0.651 lr 6.41e-06 0.3min
+epoch 1 step 200/10508 tool_loss 0.4324 read_loss 0.8235 read_train_acc 0.853 lr 1.28e-05 0.6min
+epoch 1 step 300/10508 tool_loss 0.4367 read_loss 0.8549 read_train_acc 0.848 lr 1.91e-05 0.8min
+epoch 1 step 400/10508 tool_loss 0.3720 read_loss 0.8490 read_train_acc 0.873 lr 1.98e-05 1.1min
+epoch 1 step 500/10508 tool_loss 0.3211 read_loss 0.6825 read_train_acc 0.900 lr 1.96e-05 1.4min
+epoch 1 step 600/10508 tool_loss 0.2920 read_loss 0.4779 read_train_acc 0.935 lr 1.94e-05 1.6min
+epoch 1 step 700/10508 tool_loss 0.2775 read_loss 0.4578 read_train_acc 0.935 lr 1.92e-05 1.9min
+epoch 1 step 800/10508 tool_loss 0.2663 read_loss 0.3136 read_train_acc 0.955 lr 1.90e-05 2.1min
+epoch 1 step 900/10508 tool_loss 0.1876 read_loss 0.2154 read_train_acc 0.975 lr 1.89e-05 2.4min
+epoch 1 step 1000/10508 tool_loss 0.1358 read_loss 0.2038 read_train_acc 0.978 lr 1.87e-05 2.7min
+epoch 1 step 1100/10508 tool_loss 0.1214 read_loss 0.1497 read_train_acc 0.985 lr 1.85e-05 3.0min
+epoch 1 step 1200/10508 tool_loss 0.1039 read_loss 0.1578 read_train_acc 0.985 lr 1.83e-05 3.2min
+epoch 1 step 1300/10508 tool_loss 0.0886 read_loss 0.1259 read_train_acc 0.993 lr 1.81e-05 3.5min
+epoch 1 step 1400/10508 tool_loss 0.0701 read_loss 0.2829 read_train_acc 0.978 lr 1.79e-05 3.8min
+epoch 1 step 1500/10508 tool_loss 0.0504 read_loss 0.2308 read_train_acc 0.978 lr 1.77e-05 4.1min
+epoch 1 step 1600/10508 tool_loss 0.0460 read_loss 0.1421 read_train_acc 0.988 lr 1.75e-05 4.3min
+epoch 1 step 1700/10508 tool_loss 0.0436 read_loss 0.2046 read_train_acc 0.973 lr 1.73e-05 4.6min
+epoch 1 step 1800/10508 tool_loss 0.0408 read_loss 0.1663 read_train_acc 0.983 lr 1.71e-05 4.9min
+epoch 1 step 1900/10508 tool_loss 0.0395 read_loss 0.1838 read_train_acc 0.978 lr 1.69e-05 5.1min
+epoch 1 step 2000/10508 tool_loss 0.0355 read_loss 0.1942 read_train_acc 0.983 lr 1.67e-05 5.4min
+epoch 1 step 2100/10508 tool_loss 0.0323 read_loss 0.1227 read_train_acc 0.988 lr 1.65e-05 5.7min
+epoch 1 step 2200/10508 tool_loss 0.0312 read_loss 0.0589 read_train_acc 0.993 lr 1.63e-05 6.0min
+epoch 1 step 2300/10508 tool_loss 0.0304 read_loss 0.0314 read_train_acc 0.998 lr 1.61e-05 6.2min
+epoch 1 step 2400/10508 tool_loss 0.0289 read_loss 0.0390 read_train_acc 0.998 lr 1.59e-05 6.5min
+epoch 1 step 2500/10508 tool_loss 0.0285 read_loss 0.1226 read_train_acc 0.995 lr 1.57e-05 6.8min
+epoch 1 step 2600/10508 tool_loss 0.0257 read_loss 0.1338 read_train_acc 0.988 lr 1.55e-05 7.0min
+epoch 1 step 2700/10508 tool_loss 0.0251 read_loss 0.2619 read_train_acc 0.980 lr 1.53e-05 7.3min
+epoch 1 step 2800/10508 tool_loss 0.0229 read_loss 0.1912 read_train_acc 0.980 lr 1.51e-05 7.6min
+epoch 1 step 2900/10508 tool_loss 0.0209 read_loss 0.1430 read_train_acc 0.985 lr 1.49e-05 7.9min
+epoch 1 step 3000/10508 tool_loss 0.0214 read_loss 0.0635 read_train_acc 0.995 lr 1.47e-05 8.1min
+epoch 1 step 3100/10508 tool_loss 0.0192 read_loss 0.0899 read_train_acc 0.993 lr 1.45e-05 8.4min
+epoch 1 step 3200/10508 tool_loss 0.0195 read_loss 0.0965 read_train_acc 0.995 lr 1.43e-05 8.7min
+epoch 1 step 3300/10508 tool_loss 0.0263 read_loss 0.1149 read_train_acc 0.993 lr 1.41e-05 8.9min
+epoch 1 step 3400/10508 tool_loss 0.0254 read_loss 0.0465 read_train_acc 0.998 lr 1.39e-05 9.2min
+epoch 1 step 3500/10508 tool_loss 0.0248 read_loss 0.0544 read_train_acc 0.998 lr 1.38e-05 9.5min
+epoch 1 step 3600/10508 tool_loss 0.0247 read_loss 0.0516 read_train_acc 0.998 lr 1.36e-05 9.7min
+epoch 1 step 3700/10508 tool_loss 0.0235 read_loss 0.1002 read_train_acc 0.993 lr 1.34e-05 10.0min
+epoch 1 step 3800/10508 tool_loss 0.0234 read_loss 0.0335 read_train_acc 0.998 lr 1.32e-05 10.3min
+epoch 1 step 3900/10508 tool_loss 0.0169 read_loss 0.0750 read_train_acc 0.990 lr 1.30e-05 10.6min
+epoch 1 step 4000/10508 tool_loss 0.0174 read_loss 0.0603 read_train_acc 0.995 lr 1.28e-05 10.8min
+epoch 1 step 4100/10508 tool_loss 0.0173 read_loss 0.0613 read_train_acc 0.995 lr 1.26e-05 11.1min
+epoch 1 step 4200/10508 tool_loss 0.0167 read_loss 0.0448 read_train_acc 0.998 lr 1.24e-05 11.4min
+epoch 1 step 4300/10508 tool_loss 0.0165 read_loss 0.1170 read_train_acc 0.990 lr 1.22e-05 11.7min
+epoch 1 step 4400/10508 tool_loss 0.0162 read_loss 0.0175 read_train_acc 0.998 lr 1.20e-05 11.9min
+epoch 1 step 4500/10508 tool_loss 0.0148 read_loss 0.0157 read_train_acc 1.000 lr 1.18e-05 12.2min
+epoch 1 step 4600/10508 tool_loss 0.0139 read_loss 0.0472 read_train_acc 0.993 lr 1.16e-05 12.5min
+epoch 1 step 4700/10508 tool_loss 0.0128 read_loss 0.0191 read_train_acc 0.998 lr 1.14e-05 12.7min
+epoch 1 step 4800/10508 tool_loss 0.0128 read_loss 0.0629 read_train_acc 0.998 lr 1.12e-05 13.0min
+epoch 1 step 4900/10508 tool_loss 0.0124 read_loss 0.1328 read_train_acc 0.995 lr 1.10e-05 13.3min
+epoch 1 step 5000/10508 tool_loss 0.0128 read_loss 0.0708 read_train_acc 0.995 lr 1.08e-05 13.6min
+epoch 1 step 5100/10508 tool_loss 0.0131 read_loss 0.0338 read_train_acc 0.995 lr 1.06e-05 13.8min
+epoch 1 step 5200/10508 tool_loss 0.0160 read_loss 0.0354 read_train_acc 0.998 lr 1.04e-05 14.1min
+epoch 2 step 5300/10508 tool_loss 0.0168 read_loss 0.0178 read_train_acc 0.995 lr 1.02e-05 14.4min
+epoch 2 step 5400/10508 tool_loss 0.0175 read_loss 0.0586 read_train_acc 0.993 lr 1.00e-05 14.6min
+epoch 2 step 5500/10508 tool_loss 0.0172 read_loss 0.0138 read_train_acc 0.998 lr 9.83e-06 14.9min
+epoch 2 step 5600/10508 tool_loss 0.0174 read_loss 0.1040 read_train_acc 0.995 lr 9.63e-06 15.2min
+epoch 2 step 5700/10508 tool_loss 0.0161 read_loss 0.0913 read_train_acc 0.995 lr 9.43e-06 15.4min
+epoch 2 step 5800/10508 tool_loss 0.0155 read_loss 0.0476 read_train_acc 0.995 lr 9.24e-06 15.7min
+epoch 2 step 5900/10508 tool_loss 0.0119 read_loss 0.0475 read_train_acc 0.990 lr 9.04e-06 16.0min
+epoch 2 step 6000/10508 tool_loss 0.0110 read_loss 0.0324 read_train_acc 0.998 lr 8.85e-06 16.3min
+epoch 2 step 6100/10508 tool_loss 0.0115 read_loss 0.0003 read_train_acc 1.000 lr 8.65e-06 16.5min
+epoch 2 step 6200/10508 tool_loss 0.0110 read_loss 0.0341 read_train_acc 0.995 lr 8.45e-06 16.8min
+epoch 2 step 6300/10508 tool_loss 0.0102 read_loss 0.1289 read_train_acc 0.985 lr 8.26e-06 17.1min
+epoch 2 step 6400/10508 tool_loss 0.0105 read_loss 0.0834 read_train_acc 0.993 lr 8.06e-06 17.3min
+epoch 2 step 6500/10508 tool_loss 0.0102 read_loss 0.0282 read_train_acc 0.998 lr 7.86e-06 17.6min
+epoch 2 step 6600/10508 tool_loss 0.0111 read_loss 0.0119 read_train_acc 1.000 lr 7.67e-06 17.9min
+epoch 2 step 6700/10508 tool_loss 0.0113 read_loss 0.0649 read_train_acc 0.995 lr 7.47e-06 18.2min
+epoch 2 step 6800/10508 tool_loss 0.0114 read_loss 0.0652 read_train_acc 0.993 lr 7.28e-06 18.4min
+epoch 2 step 6900/10508 tool_loss 0.0120 read_loss 0.0113 read_train_acc 1.000 lr 7.08e-06 18.7min
+epoch 2 step 7000/10508 tool_loss 0.0116 read_loss 0.0004 read_train_acc 1.000 lr 6.88e-06 19.0min
+epoch 2 step 7100/10508 tool_loss 0.0119 read_loss 0.0563 read_train_acc 0.995 lr 6.69e-06 19.3min
+epoch 2 step 7200/10508 tool_loss 0.0114 read_loss 0.0499 read_train_acc 0.995 lr 6.49e-06 19.5min
+epoch 2 step 7300/10508 tool_loss 0.0107 read_loss 0.0037 read_train_acc 1.000 lr 6.29e-06 19.8min
+epoch 2 step 7400/10508 tool_loss 0.0111 read_loss 0.0375 read_train_acc 0.998 lr 6.10e-06 20.1min
+epoch 2 step 7500/10508 tool_loss 0.0104 read_loss 0.0001 read_train_acc 1.000 lr 5.90e-06 20.3min
+epoch 2 step 7600/10508 tool_loss 0.0100 read_loss 0.0105 read_train_acc 0.998 lr 5.71e-06 20.6min
+epoch 2 step 7700/10508 tool_loss 0.0103 read_loss 0.0724 read_train_acc 0.993 lr 5.51e-06 20.9min
+epoch 2 step 7800/10508 tool_loss 0.0103 read_loss 0.0023 read_train_acc 0.998 lr 5.31e-06 21.1min
+epoch 2 step 7900/10508 tool_loss 0.0101 read_loss 0.0243 read_train_acc 0.998 lr 5.12e-06 21.4min
+epoch 2 step 8000/10508 tool_loss 0.0106 read_loss 0.0541 read_train_acc 0.995 lr 4.92e-06 21.7min
+epoch 2 step 8100/10508 tool_loss 0.0103 read_loss 0.0001 read_train_acc 1.000 lr 4.72e-06 22.0min
+epoch 2 step 8200/10508 tool_loss 0.0105 read_loss 0.0067 read_train_acc 1.000 lr 4.53e-06 22.2min
+epoch 2 step 8300/10508 tool_loss 0.0102 read_loss 0.0001 read_train_acc 1.000 lr 4.33e-06 22.5min
+epoch 2 step 8400/10508 tool_loss 0.0100 read_loss 0.0339 read_train_acc 0.998 lr 4.14e-06 22.8min
+epoch 2 step 8500/10508 tool_loss 0.0105 read_loss 0.0344 read_train_acc 0.995 lr 3.94e-06 23.1min
+epoch 2 step 8600/10508 tool_loss 0.0103 read_loss 0.0836 read_train_acc 0.993 lr 3.74e-06 23.3min
+epoch 2 step 8700/10508 tool_loss 0.0094 read_loss 0.0055 read_train_acc 0.995 lr 3.55e-06 23.6min
+epoch 2 step 8800/10508 tool_loss 0.0091 read_loss 0.0347 read_train_acc 0.995 lr 3.35e-06 23.9min
+epoch 2 step 8900/10508 tool_loss 0.0090 read_loss 0.0380 read_train_acc 0.998 lr 3.16e-06 24.1min
+epoch 2 step 9000/10508 tool_loss 0.0083 read_loss 0.0014 read_train_acc 1.000 lr 2.96e-06 24.4min
+epoch 2 step 9100/10508 tool_loss 0.0082 read_loss 0.0409 read_train_acc 0.993 lr 2.76e-06 24.7min
+epoch 2 step 9200/10508 tool_loss 0.0083 read_loss 0.0290 read_train_acc 0.995 lr 2.57e-06 24.9min
+epoch 2 step 9300/10508 tool_loss 0.0087 read_loss 0.0042 read_train_acc 1.000 lr 2.37e-06 25.2min
+epoch 2 step 9400/10508 tool_loss 0.0093 read_loss 0.1145 read_train_acc 0.990 lr 2.17e-06 25.5min
+epoch 2 step 9500/10508 tool_loss 0.0093 read_loss 0.0408 read_train_acc 0.995 lr 1.98e-06 25.8min
+epoch 2 step 9600/10508 tool_loss 0.0092 read_loss 0.0245 read_train_acc 0.998 lr 1.78e-06 26.0min
+epoch 2 step 9700/10508 tool_loss 0.0097 read_loss 0.0001 read_train_acc 1.000 lr 1.59e-06 26.3min
+epoch 2 step 9800/10508 tool_loss 0.0096 read_loss 0.0368 read_train_acc 0.998 lr 1.39e-06 26.6min
+epoch 2 step 9900/10508 tool_loss 0.0092 read_loss 0.0261 read_train_acc 0.998 lr 1.19e-06 26.9min
+epoch 2 step 10000/10508 tool_loss 0.0089 read_loss 0.0082 read_train_acc 0.998 lr 9.97e-07 27.1min
+epoch 2 step 10100/10508 tool_loss 0.0089 read_loss 0.0247 read_train_acc 0.995 lr 8.01e-07 27.4min
+epoch 2 step 10200/10508 tool_loss 0.0087 read_loss 0.0377 read_train_acc 0.998 lr 6.04e-07 27.6min
+epoch 2 step 10300/10508 tool_loss 0.0087 read_loss 0.0001 read_train_acc 1.000 lr 4.08e-07 27.9min
+epoch 2 step 10400/10508 tool_loss 0.0083 read_loss 0.0000 read_train_acc 1.000 lr 2.12e-07 28.2min
+epoch 2 step 10500/10508 tool_loss 0.0084 read_loss 0.0514 read_train_acc 0.995 lr 1.57e-08 28.5min
+epoch 2 step 10508/10508 tool_loss 0.0087 read_loss 0.1001 read_train_acc 0.993 lr 0.00e+00 28.5min
+完成：/home/isai-lab/hw3/models/hw3_r1（重新載入成功，參數量 63.91M，訓練 28.5 分鐘）
