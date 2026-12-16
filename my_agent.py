@@ -209,16 +209,19 @@ class MyAgent(BaseAgent):
         pool = POOLS.get(attr, ())
         by_value = {i for i in facts if any(v in self.memory[i]["text"] for v in pool)
                     and self.clf.keyword(self.memory[i]["text"]) in (None, attr)}
-        if by_value:                                   # 句子裡有這個屬性常見的值（例如「潛水」之於運動）
-            return sorted(hits | by_value)
+        hits |= by_value                               # 句子裡有這個屬性常見的值（例如「潛水」之於運動）
         sims = self.clf.attr_sims(torch.stack([m["emb"] for m in self.memory]), attr)
         if sims is not None and facts:
-            # 優先從「分類結果就是這個屬性」的句子中挑最相似的一句；沒有才退回所有句子
-            same = [i for i in facts if self._attr_of(i)[0] == attr and i not in hits]
-            if not hits:
-                order = sorted(same or facts, key=lambda i: -float(sims[i]))
-                if order and float(sims[order[0]]) >= self.attr_top_sim:
-                    hits |= set(self._same_text(order[0]))
+            # 關鍵詞或常見值只命中閒聊句（「去健身房踩飛輪」）、沒有命中講自己的句子時，
+            # 再補上「分類結果就是這個屬性」、有「我」的句子中最相似的一句：真正的事實（「我每週固定打排球」）
+            # 沒有關鍵詞也沒有常見值，只靠這一步刪掉。沒有同屬性的句子時，才在沒有任何命中時退回所有句子。
+            same = [i for i in facts if self._attr_of(i)[0] == attr and "我" in self.memory[i]["text"]
+                    and i not in hits]
+            cand = same if (same or hits) else facts
+            order = sorted(cand, key=lambda i: -float(sims[i]))
+            self_hit = any("我" in self.memory[i]["text"] for i in hits)   # 已經刪到講自己的句子就不再補
+            if order and not self_hit and float(sims[order[0]]) >= self.attr_top_sim:
+                hits |= set(self._same_text(order[0]))
         return sorted(hits)
 
     def _same_text(self, i):

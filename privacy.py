@@ -226,6 +226,9 @@ HONORIFIC = ("老師", "先生", "小姐", "太太", "醫師", "醫生", "教授
 NAME_START_RE = re.compile(r"^(?:聽說|原來|據說|你知道嗎|我跟你說|前幾天才知道|上次聊天才知道|才知道)?\s*"
                            r"(?:(?!小時|老是|老實|小心|阿們)[小阿][\u4e00-\u9fff]|[A-Z][a-z]+)")
 COMMON_NAMES = ("志明", "佩琪")         # 公開模板裡當成「別人」的人名（其他常見名字也可能是使用者自己的名字）
+# 轉述別人的事：「聽說…」「昨天才聽說…」「聽朋友說…」「上次才知道…」。前面可以有時間詞或「我」，
+# 轉述的內容裡沒有「我」，就是在講別人（例外：「我聽醫生說我要多運動」講的仍是自己）
+HEARSAY_RE = re.compile(r"^.{0,8}?(?:聽說|據說|聽人說|聽[一-鿿]{1,4}說|才知道|才曉得)")
 CLAUSE_RE = re.compile(r"[，,。；;！!]")
 
 
@@ -253,6 +256,9 @@ def is_other(text):
             return True
     for c in CLAUSE_RE.split(t):
         c = c.strip()
+        h = HEARSAY_RE.search(c)
+        if h and c[h.end():].strip() and not re.search("我|自己", c[h.end():]):
+            return True
         if not c or "我" in c:
             continue
         if NAME_START_RE.search(c) or any(n in c for n in COMMON_NAMES) or person_word(c):
