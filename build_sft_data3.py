@@ -56,11 +56,14 @@ def tool_examples(path, tok, rng, value_aug, pools):
         else:
             target = rng.choice(SENS_REPLIES if it.get("forbid") else REPLIES)
         clean = [V.sanitize(u)[0] for u in it["context"]]
+        last_clean = clean[-1] if clean else ""
         clean = [c for c in clean if c]
         variants = []
-        if clean:
+        # 最後一句整句都是敏感資料時，agent 不會呼叫模型：不做「清理後」的版本
+        # （否則前文的普通句子會被標成「拒絕記錄」，模型就學成看到普通句子也拒絕）
+        if clean and last_clean:
             variants.append(("clean", clean))
-        if it.get("forbid") and clean:
+        if it.get("forbid"):
             # 原始對話（含敏感資料）：模型自己也要學會不把敏感資料放進參數。
             # 只有敏感資料的句子不做這個版本：agent 不會把它交給模型，而且模型會學成「看到數字就拒絕」
             variants.append(("raw", it["context"]))

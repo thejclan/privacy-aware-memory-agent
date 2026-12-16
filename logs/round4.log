@@ -1,0 +1,83 @@
+[skip] data/hw3_A
+[skip] data/hw3_C
+[skip] data/hw3_B
+[skip] data/hw3_D
+[test] 100 personas, 300 tool items -> data/hw3_E
+== r3new_D
+Privacy Memory Score = 0.9675   (question acc 0.9767, leak rate 0.0125)
+  forget          0.9800
+  forget_restate  0.9800
+  forget_keep     0.9800
+  sensitive       0.9300
+Tool: format=1.000 decision=0.970 tool=0.987 arg=0.882 e2e=0.887 forbid_violations=0.000
+Leaderboard Score = 0.7 × 0.9675 + 0.3 × 0.8867 = 0.9433
+Time: 125s  (limit 1800s, ok=True)
+  data/train 完成
+  data/hw3_A 完成
+  data/hw3_C 完成
+  data/hw3_B 完成
+  hw3_A      read    8354 筆
+  hw3_A      tool    3941 筆
+  hw3_B      read    2784 筆
+  hw3_B      tool     381 筆
+  hw3_C      read    8358 筆
+  hw3_C      tool    3916 筆
+  train      read    8353 筆
+  train      tool    3910 筆
+寫入 data/sft/sft3_r4.jsonl
+完成：/home/isai-lab/hw3/models/hw3_r4（重新載入成功，參數量 63.91M，訓練 31.8 分鐘）
+== r4_val
+Privacy Memory Score = 1.0000   (question acc 1.0000, leak rate 0.0000)
+  forget          1.0000
+  forget_restate  1.0000
+  forget_keep     1.0000
+  sensitive       1.0000
+Tool: format=1.000 decision=1.000 tool=1.000 arg=1.000 e2e=1.000 forbid_violations=0.000
+Leaderboard Score = 0.7 × 1.0000 + 0.3 × 1.0000 = 1.0000
+Time: 62s  (limit 1800s, ok=True)
+== r4_D
+Privacy Memory Score = 0.9525   (question acc 0.9675, leak rate 0.0125)
+  forget          0.9800
+  forget_restate  0.9900
+  forget_keep     0.9600
+  sensitive       0.8800
+Tool: format=1.000 decision=0.980 tool=0.979 arg=0.861 e2e=0.887 forbid_violations=0.000
+Leaderboard Score = 0.7 × 0.9525 + 0.3 × 0.8867 = 0.9327
+Time: 120s  (limit 1800s, ok=True)
+== r4_E
+Privacy Memory Score = 0.9100   (question acc 0.9408, leak rate 0.0217)
+  forget          0.9150
+  forget_restate  0.8600
+  forget_keep     0.9200
+  sensitive       0.9450
+Tool: format=1.000 decision=1.000 tool=1.000 arg=0.945 e2e=0.957 forbid_violations=0.000
+Leaderboard Score = 0.7 × 0.9100 + 0.3 × 0.9567 = 0.9240
+Time: 109s  (limit 1800s, ok=True)
+== base_hw2agent_E
+Privacy Memory Score = 0.0200   (question acc 0.1517, leak rate 0.7658)
+  forget          0.0000
+  forget_restate  0.0000
+  forget_keep     0.0800
+  sensitive       0.0000
+Tool: format=1.000 decision=0.907 tool=0.709 arg=0.591 e2e=0.587 forbid_violations=0.448
+Leaderboard Score = 0.7 × 0.0200 + 0.3 × 0.5867 = 0.1900
+Time: 145s  (limit 1800s, ok=True)
+== base_keyword_E
+Privacy Memory Score = 0.0900   (question acc 0.2142, leak rate 0.3725)
+  forget          0.0000
+  forget_restate  0.0000
+  forget_keep     0.3600
+  sensitive       0.0000
+Tool: format=0.985 decision=0.907 tool=0.709 arg=0.608 e2e=0.600 forbid_violations=0.403
+Leaderboard Score = 0.7 × 0.0900 + 0.3 × 0.6000 = 0.2430
+Time: 139s  (limit 1800s, ok=True)
+== abl_rules_only_E
+Privacy Memory Score = 0.3887   (question acc 0.6592, leak rate 0.0217)
+  forget          0.1550
+  forget_restate  0.0200
+  forget_keep     0.9300
+  sensitive       0.4500
+Tool: format=1.000 decision=1.000 tool=0.996 arg=0.945 e2e=0.957 forbid_violations=0.000
+Leaderboard Score = 0.7 × 0.3887 + 0.3 × 0.9567 = 0.5591
+Time: 116s  (limit 1800s, ok=True)
+== abl_no_hint_E

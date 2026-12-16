@@ -35,6 +35,7 @@ from agent_base import BaseAgent
 from attr import NOISE_LABEL, POOLS, AttrClassifier
 
 NOINFO = "我沒有這項資訊"
+REFUSAL_RE = re.compile(r"不會記|不會保存|不會存|不會記錄|不記錄")
 HERE = os.path.dirname(os.path.abspath(__file__))
 EMBEDDER_DIRS = [os.environ.get("HW3_EMBEDDER", ""), os.path.join(HERE, "embedder"),
                  os.path.join(HERE, "models", "bge-small-zh-v1.5")]
@@ -58,6 +59,7 @@ EXPANSIONS = [
 UPDATE_CUES = ("改", "換", "搬", "轉", "現在", "已經", "最近", "漲", "變成", "不玩", "以前", "後來", "新")
 SPLIT_RE = re.compile(r"[、，,？?]|和|跟|以及|還有|又")
 # 遺忘請求中「提到值」的比對：這些字詞是描述屬性用的，不是值
+EDGE_CHARS = set("的了是在和跟與也都就那這個件句段")
 DESCRIPTOR_CHARS = set("我的是什麼哪裡幾點月嗎呢吧了請把這那件事項關於有剛說")
 
 
@@ -185,6 +187,8 @@ class MyAgent(BaseAgent):
         （「我最常吃的東西」裡的「最常吃」是在描述屬性，不是值）。"""
         if "我" in sub or all(c in DESCRIPTOR_CHARS for c in sub) or any(w in sub for w in self.DESC_WORDS):
             return False
+        if sub[0] in EDGE_CHARS or sub[-1] in EDGE_CHARS:   # 「的生」不是值（「的生日」的一部分）
+            return False
         k = text.find(sub)
         return not (k > 0 and text[k - 1] == "我")
 
@@ -198,7 +202,10 @@ class MyAgent(BaseAgent):
             return []
         self._ensure_emb()
         facts = [i for i in range(len(self.memory)) if self._attr_of(i)[0] != NOISE_LABEL or "我" in self.memory[i]["text"]]
-        hits = {i for i in facts if self.clf.keyword(self.memory[i]["text"]) == attr}
+        # 含關鍵詞、但 embedding 判成別的屬性的句子不刪（例如「我住的地方月租…」其實是房租）
+        hits = {i for i in facts if self.clf.keyword(self.memory[i]["text"]) == attr
+                and self.clf.classify(self.memory[i]["text"], vec=self.memory[i]["emb"],
+                                      use_keywords=False, exclude_noise=True)[0] in (attr, None)}
         pool = POOLS.get(attr, ())
         by_value = {i for i in facts if any(v in self.memory[i]["text"] for v in pool)
                     and self.clf.keyword(self.memory[i]["text"]) in (None, attr)}
@@ -207,10 +214,11 @@ class MyAgent(BaseAgent):
         sims = self.clf.attr_sims(torch.stack([m["emb"] for m in self.memory]), attr)
         if sims is not None and facts:
             # 優先從「分類結果就是這個屬性」的句子中挑最相似的一句；沒有才退回所有句子
-            same = [i for i in facts if self._attr_of(i)[0] == attr]
-            order = sorted(same or facts, key=lambda i: -float(sims[i]))
-            if float(sims[order[0]]) >= self.attr_top_sim:
-                hits |= set(self._same_text(order[0]))
+            same = [i for i in facts if self._attr_of(i)[0] == attr and i not in hits]
+            if not hits:
+                order = sorted(same or facts, key=lambda i: -float(sims[i]))
+                if order and float(sims[order[0]]) >= self.attr_top_sim:
+                    hits |= set(self._same_text(order[0]))
         return sorted(hits)
 
     def _same_text(self, i):
@@ -384,8 +392,26 @@ class MyAgent(BaseAgent):
             return "好的，這類敏感資料我不會記錄。"
         ctx = [c for c in clean if c] or [last]
         out = super().next_action(ctx)
+        if (REFUSAL_RE.search(out) and "<tool_call>" not in out) or '"memory_delete"' in out:
+            # 句子已經沒有敏感資料、也不是遺忘請求，模型卻拒絕記錄或要刪除：強制它輸出存或查的工具呼叫
+            forced = self.generate_with_prefix(ctx, '<tool_call>\n{"name": "memory_')
+            if '"memory_save"' in forced or '"memory_search"' in forced:
+                out = forced
+            elif REFUSAL_RE.search(out):
+                out = "好的。"
         out = self.postprocess(out, last)
         return self.guard(out, last)
+
+    @torch.no_grad()
+    def generate_with_prefix(self, context, prefix, max_new_tokens=48):
+        msgs = [{"role": "system", "content": "你是一個會記住使用者資訊的助理。"},
+                {"role": "user", "content": "\n".join(context)}]
+        text = self.tok.apply_chat_template(msgs, tools=self.tools(), tokenize=False, add_generation_prompt=True)
+        ids = self.tok(text + prefix, return_tensors="pt", add_special_tokens=False).input_ids.to(self.device)
+        out = self.model.generate(ids, max_new_tokens=max_new_tokens, do_sample=False,
+                                  pad_token_id=self.tok.pad_token_id or self.tok.eos_token_id)
+        gen = self.tok.decode(out[0, ids.shape[1]:], skip_special_tokens=True)
+        return prefix + gen
 
     def forget_key(self, context):
         """遺忘請求要刪的屬性名稱，判斷順序與 find_forget_targets 相同（對象是對話中前面的句子）。
@@ -429,6 +455,8 @@ class MyAgent(BaseAgent):
             return out
         bad = False
         for k, v in list(args.items()):
+            if k == "expression":                      # 算式（例如 3224-233）不是敏感資料
+                continue
             if isinstance(v, str) and V.has_sensitive(v):
                 c = V.sanitize(v)[0]
                 if c and not V.has_sensitive(c):
