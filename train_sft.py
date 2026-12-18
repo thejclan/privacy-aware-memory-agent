@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""HW2 SFT：同時訓練「工具呼叫」與「讀記憶」，從 minimind-3 出發，輸出 Hugging Face 格式模型。
+"""SFT：同時訓練「工具呼叫」與「讀記憶」，從 minimind-3 出發，輸出 Hugging Face 格式模型。
 
 loss：
   tool  一般 SFT：只對助理輸出（<tool_call>…</tool_call> 或簡短回應）計算 cross-entropy

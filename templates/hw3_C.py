@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""HW3 自製模板 C 套（訓練用）：增加說法多樣性。
+"""隱私任務的自製模板 C 套（訓練用）：增加說法多樣性。
 
-格式與 templates_hw3_heldout 相同；搭配 HW2 的 extra_C.py 一起產生資料。
+格式與 templates_hw3_heldout 相同；搭配記憶任務的 extra_C.py 一起產生資料。
 說法刻意與公開模板、A、B、D 套都不同。
 撰寫方式：由 Claude（Anthropic）協助撰寫，人工檢查。
 """

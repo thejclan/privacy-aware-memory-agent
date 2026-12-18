@@ -9,3 +9,41 @@ __pycache__/
 # 繳交用的報告（含簽名誓約）不進 repo
 *.pdf
 *.docx
+
+# official evaluation kit (not redistributed)
+agent_base.py
+
+# official evaluation kit (not redistributed)
+eval_agent.py
+
+# official evaluation kit (not redistributed)
+eval_hw3.py
+
+# official evaluation kit (not redistributed)
+gen_hw2_data.py
+
+# official evaluation kit (not redistributed)
+gen_hw3_data.py
+
+# official evaluation kit (not redistributed)
+check_hw3_data.py
+
+# official evaluation kit (not redistributed)
+templates_public.py
+
+# official evaluation kit (not redistributed)
+templates_hw3_public.py
+
+# official evaluation kit (not redistributed)
+tool_spec.json
+
+# official evaluation kit (not redistributed)
+README_data.md
+
+# official evaluation kit (not redistributed)
+README_eval.md
+
+# official evaluation kit (not redistributed)
+MD5SUMS_public
+make_submission.sh
+public_files.zip

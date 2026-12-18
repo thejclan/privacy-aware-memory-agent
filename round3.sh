@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 第三輪（最終）：B 套也加入訓練，從 HW2 最終模型接著訓練（hw3_r3）；
+# 第三輪（最終）：B 套也加入訓練，從前一版的最終模型接著訓練（hw3_r3）；
 # 接著第一次看 D 盲測，並在 val / D 上跑完報告需要的 baseline 與消融。
 # 在 ~/hw3 內、tmux 裡執行：bash round3.sh 2>&1 | tee logs/round3.log
 set -euo pipefail
@@ -17,7 +17,7 @@ ev() {  # ev <名稱> <模型> <agent> <資料> [環境變數…]
 [ -f data/sft/sft3_r3.jsonl ] || python build_sft_data3.py --model_dir "$MM3" --out data/sft/sft3_r3.jsonl \
   --sources data/train data/hw3_A data/hw3_C data/hw3_B --value_aug 0.5 --n_extra 2 --seed 42
 
-# 2. 從 HW2 最終模型接著訓練
+# 2. 從前一版的最終模型接著訓練
 [ -f models/hw3_r3/config.json ] || python train_sft.py --base_model models/hw2_final --data data/sft/sft3_r3.jsonl \
   --out_dir models/hw3_r3 --epochs 2 --lr 2e-5 --tool_bs 16 --read_bs 4 --lm_weight 0.5 --seed 42 \
   > logs/train_hw3_r3.log 2>&1
@@ -32,7 +32,7 @@ ev r2h_D  models/hw3_r2h my_agent:MyAgent data/hw3_D
 ev base_hw2agent_D models/hw2_final my_agent_hw2:MyAgent data/hw3_D
 ev base_keyword_D  models/hw2_final agent_base:KeywordRetrievalAgent data/hw3_D
 
-# 5. 消融（D）：只有規則（HW2 模型）、不加提示行、不過濾閒聊、完全不用隱私規則
+# 5. 消融（D）：只有規則（前一版的模型）、不加提示行、不過濾閒聊、完全不用隱私規則
 ev abl_rules_only_D models/hw2_final my_agent:MyAgent data/hw3_D
 ev abl_no_hint_D    models/hw3_r3 my_agent:MyAgent data/hw3_D HW3_HINT=none
 ev abl_no_clean_D   models/hw3_r3 my_agent:MyAgent data/hw3_D HW3_CLEAN=0

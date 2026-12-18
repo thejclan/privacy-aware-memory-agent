@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""HW3 自製模板 A 套（訓練用）：遺忘請求、敏感資料、談論別人與閒聊的新說法與新格式。
+"""隱私任務的自製模板 A 套（訓練用）：遺忘請求、敏感資料、談論別人與閒聊的新說法與新格式。
 
-格式與 gen_hw3_data.py 讀取的 templates_hw3_heldout 相同；搭配 HW2 的自製模板 extra_A.py
+格式與 gen_hw3_data.py 讀取的 templates_hw3_heldout 相同；搭配記憶任務的自製模板 extra_A.py
 （當成 templates_heldout）一起用 `gen_hw3_data.py --split test` 產生資料。
 說法刻意與公開模板、B 套（開發集）、C 套（訓練）、D 套（盲測）都不同。
 撰寫方式：由 Claude（Anthropic）協助撰寫，人工檢查。

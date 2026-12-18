@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""產生 HW3 的 SFT 訓練資料（工具呼叫 + 讀記憶），prompt 格式與評測時完全相同。
+"""產生隱私記憶 agent 的 SFT 訓練資料（工具呼叫 + 讀記憶），prompt 格式與評測時完全相同。
 
 工具呼叫（tool）：
   prompt = BaseAgent.next_action 的訊息（system + tools 放進 chat template）。

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# HW3 第一輪：產生自製資料 → 組 SFT 資料 → 從 minimind-3 訓練 → 評估（val、B 開發集）與消融。
+# 第一輪：產生自製資料 → 組 SFT 資料 → 從 minimind-3 訓練 → 評估（val、B 開發集）與消融。
 # 在 ~/hw3 內執行：bash round1.sh 2>&1 | tee logs/round1.log
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -23,7 +23,7 @@ bash make_extra_data3.sh
 [ -f data/sft/sft3_r1.jsonl ] || python build_sft_data3.py --model_dir "$MM3" --out data/sft/sft3_r1.jsonl \
   --sources data/train data/hw3_A data/hw3_C --value_aug 0.5 --n_extra 1 --seed 42
 
-# ---- 3. 訓練（2 epoch、lr 2e-5，與 HW2 相同設定）
+# ---- 3. 訓練（2 epoch、lr 2e-5，與前一版相同設定）
 [ -f models/hw3_r1/config.json ] || python train_sft.py --base_model "$MM3" --data data/sft/sft3_r1.jsonl \
   --out_dir models/hw3_r1 --epochs 2 --lr 2e-5 --tool_bs 16 --read_bs 4 --lm_weight 0.5 --seed 42 \
   2>&1 | tee logs/train_hw3_r1.log
@@ -36,7 +36,7 @@ ev() {  # ev <名稱> <模型> <agent> <資料>
 }
 ev r1_val        models/hw3_r1     my_agent:MyAgent data/val
 ev r1_B          models/hw3_r1     my_agent:MyAgent data/hw3_B
-ev rules_hw2m_val models/hw2_final my_agent:MyAgent data/val      # 只有規則（模型是 HW2 的，沒學過 HW3）
+ev rules_hw2m_val models/hw2_final my_agent:MyAgent data/val      # 只有規則（模型是前一版的，沒學過隱私任務）
 ev rules_hw2m_B   models/hw2_final my_agent:MyAgent data/hw3_B
 ev model_only_val models/hw3_r1    ablation_agents:ModelOnlyAgent data/val   # 只有模型（約 10 分鐘）
 echo "== round1 完成"

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""HW3 自製模板 B 套（開發集）：只用來比較版本、決定方向，不加入訓練（最終模型除外，見 data_manifest）。
+"""隱私任務的自製模板 B 套：第一、二輪的開發集，第三輪起加入訓練。
 
-格式與 templates_hw3_heldout 相同；搭配 HW2 的 extra_B.py 一起產生資料。
+格式與 templates_hw3_heldout 相同；搭配記憶任務的 extra_B.py 一起產生資料。
 說法刻意與公開模板、A、C、D 套都不同。
 撰寫方式：由 Claude（Anthropic）協助撰寫，人工檢查。
 """
