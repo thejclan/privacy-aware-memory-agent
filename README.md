@@ -53,7 +53,3 @@ Rules alone already reach the same leak rate as the full system, but the untrain
 | `round*.sh`, `logs/` | Experiment scripts and their logs |
 
 The official evaluation kit (evaluation script, data generator, public templates, base agent class, tool specification and data) is not included. To run the code, place those files in the repository root together with `minimind-3` and `bge-small-zh-v1.5`.
-
-## Use of AI tools
-
-Claude (Anthropic) helped write the code and drafted the template sets A–F, which I checked by hand; all dialogues and questions were produced by the official data generator from these templates, never directly by an LLM. I reviewed, ran and verified all code and every reported number.
